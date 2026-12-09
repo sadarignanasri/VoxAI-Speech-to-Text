@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090f1f">
+  <title>VoxAI — Speech Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><i class="signal-icon">◖</i></span>
+        <span>vox<span class="brand-accent">ai</span><small> SPEECH INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="studio"><span>◉</span> Live studio</button>
+        <button class="nav-link" data-view="history"><span>◷</span> Transcription history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="engine-card">
+          <span class="status-dot"></span>
+          <div><strong>Speech engine</strong><small>Faster-Whisper · Local</small></div>
+          <span class="engine-state">READY</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">VA</div>
+          <div><strong>Workspace</strong><small>Personal project</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">VOX<span>AI</span></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="live-pill"><b></b> SYSTEM ONLINE</span><button class="icon-button" id="refreshBtn" title="Refresh">↻</button></div>
+      </header>
+
+      <section class="page active" id="dashboardView">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR VOICE WORKSPACE</div><h1>Good to hear you<span class="heading-dot">.</span></h1><p>Turn conversations into searchable, editable text.</p></div>
+          <button class="primary-button" data-go="studio"><span>＋</span> New transcription</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total transcriptions</span><span class="stat-icon violet">▤</span></div><strong id="totalStat">—</strong><small>Saved in your workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Languages detected</span><span class="stat-icon cyan">文</span></div><strong id="languageStat">—</strong><small>Across your recordings</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Speech engine</span><span class="stat-icon green">◉</span></div><strong class="engine-value">Whisper</strong><small>Open-source · Local inference</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel studio-panel">
+            <div class="panel-heading"><div><div class="eyebrow">VOICE TO TEXT</div><h2>Live transcription studio</h2></div><span class="tag"><b></b> AUTO DETECT</span></div>
+            <p class="muted">Choose a language or leave Auto Detect selected. Your speech is transcribed in its original language.</p>
+            <div class="language-control"><label for="languageSelect">Transcription language</label><select id="languageSelect" class="language-select"><option value="">Auto Detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option><option value="te">Telugu</option><option value="ta">Tamil</option><option value="ml">Malayalam</option></select></div>
+            <div class="record-zone" id="recordZone">
+              <div class="orb-wrap"><div class="orb-ring"></div><div class="orb"><span>♩</span></div></div>
+              <div class="record-title" id="recordTitle">Ready when you are</div>
+              <div class="record-subtitle" id="recordSubtitle">Your microphone is waiting</div>
+              <div class="timer" id="timer">00:00</div>
+              <div class="record-actions">
+                <button class="record-button" id="recordBtn"><span class="record-symbol">●</span><span id="recordBtnText">Start recording</span></button>
+                <button class="stop-button" id="stopBtn" disabled>■ Stop</button>
+              </div>
+              <div class="record-note">Audio is processed locally by the speech model.</div>
+            </div>
+            <div class="transcript-preview">
+              <div class="preview-head"><span>TRANSCRIPTION PREVIEW</span><span id="detectedLanguage" class="language-badge">Awaiting speech</span></div>
+              <div id="liveTranscript" class="preview-text">Your recognized words will appear here as each audio segment is processed.</div>
+              <div class="preview-footer"><span id="wordCount">0 words</span><button class="text-button" id="copyBtn">▢ Copy text</button></div>
+            </div>
+          </section>
+          <section class="panel side-panel">
+            <div class="panel-heading"><div><div class="eyebrow">BUILT FOR EVERY VOICE</div><h2>Multilingual by design</h2></div><span class="globe">◎</span></div>
+            <p class="muted">Automatic language detection supports a wide range of languages through Whisper.</p>
+            <div class="language-list">
+              <div><span class="lang-code">EN</span><span>English</span><span class="lang-check">✓</span></div>
+              <div><span class="lang-code">HI</span><span>Hindi</span><span class="lang-check">✓</span></div>
+              <div><span class="lang-code">KN</span><span>Kannada</span><span class="lang-check">✓</span></div>
+              <div><span class="lang-code">TA</span><span>Tamil</span><span class="lang-check">✓</span></div>
+              <div><span class="lang-code">TE</span><span>Telugu</span><span class="lang-check">✓</span></div>
+              <div><span class="lang-code">＋</span><span>And many more</span><span class="lang-check">✓</span></div>
+            </div>
+            <div class="info-callout"><span>✦</span><p><strong>Automatic detection</strong><br>Leave language selection on Auto. The model identifies the dominant language in each audio segment.</p></div>
+          </section>
+        </div>
+        <section class="panel recent-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR LATEST WORK</div><h2>Recent transcriptions</h2></div><button class="text-button" data-go="history">View all →</button></div>
+          <div id="recentList" class="recent-list"><div class="empty-state">Your saved transcriptions will appear here.</div></div>
+        </section>
+      </section>
+
+      <section class="page" id="studioView">
+        <div class="page-heading"><div><div class="eyebrow">VOICE CAPTURE</div><h1>Live studio<span class="heading-dot">.</span></h1><p>Record speech, then stop to transcribe the complete recording.</p></div></div>
+        <section class="panel studio-panel studio-full">
+          <div class="panel-heading"><div><div class="eyebrow">RECORDING SESSION</div><h2>Speak your mind</h2></div><span class="tag"><b></b> ORIGINAL-LANGUAGE TRANSCRIPTION</span></div>
+          <div class="language-control studio-language-control"><label for="studioLanguageSelect">Transcription language</label><select id="studioLanguageSelect" class="language-select"><option value="">Auto Detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option><option value="te">Telugu</option><option value="ta">Tamil</option><option value="ml">Malayalam</option></select></div>
+          <div class="record-zone large" id="studioRecordZone">
+            <div class="orb-wrap"><div class="orb-ring"></div><div class="orb"><span>♩</span></div></div>
+            <div class="record-title" id="studioRecordTitle">Ready to capture</div>
+            <div class="record-subtitle" id="studioRecordSubtitle">Click below and allow microphone access</div>
+            <div class="timer" id="studioTimer">00:00</div>
+            <div class="record-actions"><button class="record-button" id="studioRecordBtn"><span class="record-symbol">●</span><span id="studioRecordBtnText">Start recording</span></button><button class="stop-button" id="studioStopBtn" disabled>■ Stop</button></div>
+          </div>
+          <div class="transcript-preview studio-output"><div class="preview-head"><span>LIVE TRANSCRIPT</span><span id="studioLanguage" class="language-badge">Awaiting speech</span></div><div id="studioTranscript" class="preview-text">Your transcript will appear here...</div><div class="preview-footer"><span id="studioWordCount">0 words</span><button class="text-button" id="studioCopyBtn">▢ Copy text</button></div></div>
+        </section>
+      </section>
+
+      <section class="page" id="historyView">
+        <div class="page-heading"><div><div class="eyebrow">YOUR ARCHIVE</div><h1>Transcription history<span class="heading-dot">.</span></h1><p>Search, review, edit, and export your saved speech.</p></div></div>
+        <section class="panel history-panel">
+          <div class="history-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transcriptions..."></div><select id="languageFilter"><option value="all">All languages</option></select><button class="secondary-button" id="historyRefresh">↻ Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>TRANSCRIPTION</th><th>LANGUAGE</th><th>DATE</th><th class="right">ACTIONS</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty-state">Loading history...</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="historyCount">0 records</span><span>Stored securely in your PostgreSQL database</span></div>
+        </section>
+      </section>
+
+      <footer>VOXAI <span>·</span> Open-source multilingual speech intelligence</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="modal"><div class="modal-head"><div><div class="eyebrow">EDIT RECORD</div><h2>Refine transcription</h2></div><button class="icon-button" id="closeModal">×</button></div><textarea id="editText" rows="7"></textarea><div class="modal-actions"><button class="secondary-button" id="cancelEdit">Cancel</button><button class="primary-button" id="saveEdit">Save changes</button></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
