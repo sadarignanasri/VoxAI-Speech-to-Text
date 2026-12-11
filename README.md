@@ -52,3 +52,11 @@ For a slower PC, change `WHISPER_MODEL=small` to `base` in `.env`.
 - Mixed-language speech can be less accurate than single-language speech.
 - The microphone is processed in short segments; this is near-real-time segment transcription, not a true streaming ASR socket.
 - The application currently has no user authentication. Do not expose it publicly with private data until authentication and production security are added.
+
+## Troubleshooting
+
+If the application does not start:
+
+- Check that all required dependencies are installed.
+- Verify that environment variables are configured.
+- Ensure the backend server is running.
